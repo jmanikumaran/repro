@@ -93,11 +93,14 @@ onBeforeUnmount(() => designer?.destroy());
 
 Nothing to install: these open in StackBlitz and run the published package.
 
-| Example | Open |
-| --- | --- |
-| Plain JavaScript | [stackblitz.com/…/vanilla](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vanilla?file=main.js) |
-| React | [stackblitz.com/…/react](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/react?file=src/App.jsx) |
-| Vue 3 | [stackblitz.com/…/vue](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vue?file=src/App.vue) |
+| Example | Version tested | Open |
+| --- | --- | --- |
+| Plain JavaScript | any modern browser | [stackblitz.com/…/vanilla](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vanilla?file=main.js) |
+| React | 18.3 | [stackblitz.com/…/react](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/react?file=src/App.jsx) |
+| Vue 3 | 3.5 | [stackblitz.com/…/vue](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vue?file=src/App.vue) |
+| Angular | 22 (needs TypeScript 6.0) | [stackblitz.com/…/angular](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/angular?file=src/app/app.component.ts) |
+| Svelte | 5.61 | [stackblitz.com/…/svelte](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/svelte?file=src/App.svelte) |
+| SolidJS | 1.9 | [stackblitz.com/…/solid](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/solid?file=src/App.jsx) |
 
 Or run the demo studio locally: `npx @mdgs/repro` (see below). The same demo is online at [jmanikumaran.github.io/repro](https://jmanikumaran.github.io/repro/).
 

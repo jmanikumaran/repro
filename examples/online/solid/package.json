@@ -1,0 +1,17 @@
+{
+  "name": "repro-example-solid",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@mdgs/repro": "^0.2.1",
+    "solid-js": "^1.9.0"
+  },
+  "devDependencies": {
+    "vite-plugin-solid": "^2.11.17",
+    "vite": "^8.4.3"
+  }
+}
