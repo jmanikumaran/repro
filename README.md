@@ -91,16 +91,19 @@ onBeforeUnmount(() => designer?.destroy());
 
 ### Try it online
 
-Nothing to install: these open in StackBlitz and run the published package.
+Nothing to install: the examples open in StackBlitz and run the published package. Repro has no framework dependency, so it has no framework version of its own to satisfy. **Minimum version** is what the recipe code needs (taken from the framework features it uses); **Tested with** is the version the online example was run on. Versions below the minimum were not tried.
 
-| Example | Version tested | Open |
-| --- | --- | --- |
-| Plain JavaScript | any modern browser | [stackblitz.com/…/vanilla](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vanilla?file=main.js) |
-| React | 18.3 | [stackblitz.com/…/react](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/react?file=src/App.jsx) |
-| Vue 3 | 3.5 | [stackblitz.com/…/vue](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vue?file=src/App.vue) |
-| Angular | 22 (needs TypeScript 6.0) | [stackblitz.com/…/angular](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/angular?file=src/app/app.component.ts) |
-| Svelte | 5.61 | [stackblitz.com/…/svelte](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/svelte?file=src/App.svelte) |
-| SolidJS | 1.9 | [stackblitz.com/…/solid](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/solid?file=src/App.jsx) |
+| Framework | Minimum version | Tested with | Try it online |
+| --- | --- | --- | --- |
+| Plain JavaScript / script tag | any browser with ES modules | any modern browser | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vanilla?file=main.js) |
+| React | 17 (hooks, StrictMode safe) | 18.3 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/react?file=src/App.jsx) |
+| Next.js | 13.4 (App Router, client component) | not run | no example |
+| Vue 3 | 3.2 (`<script setup>`) | 3.5 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vue?file=src/App.vue) |
+| Angular | 14 (standalone components; `@if` needs 17, use `*ngIf` before) | 22 (needs TypeScript 6.0) | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/angular?file=src/app/app.component.ts) |
+| Svelte | 3 (the recipe uses a `use:` action; the example uses 5) | 5.61 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/svelte?file=src/App.svelte) |
+| SolidJS | 1.7 (`vite-plugin-solid` needs 1.x) | 1.9 (Solid 2 not tried) | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/solid?file=src/App.jsx) |
+
+**Browsers:** the code is compiled to ES2020 (Chrome and Edge 80, Firefox 74, Safari 13.1 or newer); the runtime features it uses beyond syntax were not tested on old browsers. **Node:** 18 or newer.
 
 Or run the demo studio locally: `npx @mdgs/repro` (see below). The same demo is online at [jmanikumaran.github.io/repro](https://jmanikumaran.github.io/repro/).
 
@@ -318,22 +321,6 @@ Customize it in [one line](#loading-indicators-bring-your-own).
 The wrappers below are small and share the same shape: **create in the mount hook, `destroy()` in the unmount hook, push data changes with
 `setData()`**. All except plain HTML and the Express server were built and type-checked against the packed package; see the verification note at the end of this section.
 The files live in [`examples/integrations/`](examples/integrations).
-
-### Supported versions
-
-Repro has no framework dependency, so it has no framework version of its own to satisfy. The table gives the **minimum** each recipe needs (taken from the framework features the recipe code uses) and the version the online example was **tested** with. Versions below the minimum were not tried.
-
-| Framework | Minimum for the recipe | Tested with |
-| --- | --- | --- |
-| Plain JavaScript / script tag | any browser with ES modules | current Chrome |
-| React | 17 (hooks, StrictMode safe) | 18.3 |
-| Next.js | 13.4 (App Router, client component) | not run |
-| Vue | 3.2 (`<script setup>`) | 3.5.13 |
-| Angular | 14 (standalone components; `@if` needs 17, use `*ngIf` before) | 22.3 |
-| Svelte | 3 (the recipe uses a `use:` action) | 5.61 |
-| SolidJS | 1.7 (`vite-plugin-solid` needs 1.x) | 1.9 (Solid 2 not tried) |
-
-**Browsers:** the code is compiled to ES2020 (Chrome and Edge 80, Firefox 74, Safari 13.1 or newer); the runtime features it uses beyond syntax were not tested on old browsers. **Node:** 18 or newer.
 
 ### Plain HTML
 
