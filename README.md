@@ -2,7 +2,6 @@
 
 [![npm version](https://img.shields.io/npm/v/@mdgs/repro?label=npm&color=cb3837)](https://www.npmjs.com/package/@mdgs/repro)
 [![downloads](https://img.shields.io/npm/dm/@mdgs/repro?label=downloads)](https://www.npmjs.com/package/@mdgs/repro)
-[![CI](https://github.com/jmanikumaran/repro/actions/workflows/ci.yml/badge.svg)](https://github.com/jmanikumaran/repro/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)](https://www.npmjs.com/package/@mdgs/repro?activeTab=dependencies)
 [![types: included](https://img.shields.io/badge/types-included-3178c6)](https://unpkg.com/@mdgs/repro/dist/index.d.ts)
