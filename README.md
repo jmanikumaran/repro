@@ -97,7 +97,6 @@ Nothing to install: the examples open in StackBlitz and run the published packag
 | --- | --- | --- | --- |
 | Plain JavaScript / script tag | any browser with ES modules | any modern browser | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vanilla?file=main.js) |
 | React | 17 (hooks, StrictMode safe) | 18.3 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/react?file=src/App.jsx) |
-| Next.js | 13.4 (App Router, client component) | not run | no example |
 | Vue 3 | 3.2 (`<script setup>`) | 3.5 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vue?file=src/App.vue) |
 | Angular | 14 (standalone components; `@if` needs 17, use `*ngIf` before) | 22 (needs TypeScript 6.0) | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/angular?file=src/app/app.component.ts) |
 | Svelte | 3 (the recipe uses a `use:` action; the example uses 5) | 5.61 | [Open in StackBlitz](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/svelte?file=src/App.svelte) |
