@@ -2,6 +2,10 @@
 
 All notable changes to `@mdgs/repro`. The project follows [semantic versioning](https://semver.org); while the version is `0.x`, minor releases may change the API.
 
+## 0.2.2
+
+- README only: one table with the minimum version, the tested version and an online example for each framework (React, Next.js, Vue, Angular, Svelte, SolidJS). No code changes.
+
 ## 0.2.1
 
 - The package now ships a minified build in `dist/` (ES modules, no source maps) instead of the readable `src/` folder. The public API is unchanged. Deep imports such as `@mdgs/repro/src/index.js` no longer exist; use `@mdgs/repro` or `@mdgs/repro/engine` (the CDN path is now `.../dist/index.js`).
