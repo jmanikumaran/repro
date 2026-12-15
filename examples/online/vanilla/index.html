@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repro - plain JavaScript</title>
+  <style>
+    html, body { height: 100%; margin: 0; font: 14px system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    .tabs { padding: 8px; background: #1e3a8a; color: #fff; display: flex; gap: 6px; align-items: center; }
+    .tabs button { padding: 4px 12px; border-radius: 5px; border: 0; cursor: pointer; }
+    .tabs button.on { background: #fff; font-weight: 600; }
+    #designer, #viewer { flex: 1; min-height: 0; padding: 8px; }
+    #viewer { display: none; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <b>Repro</b>
+    <button id="tabDesign" class="on">Design</button>
+    <button id="tabRun">Run</button>
+  </div>
+  <div id="designer"></div>
+  <div id="viewer"></div>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Plain HTML, no build step. After `npm publish`, the unpkg URL below works as-is.
+     Working from a clone of this repo? Change the import to '../../../dist/index.js' and serve the folder. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report designer - plain HTML</title>
+<style>
+  body { margin: 0; font: 14px system-ui, sans-serif; }
+  .tabs { padding: 8px; background: #1e3a8a; }
+  .tabs button { margin-right: 6px; }
+  #designer, #viewer { height: calc(100vh - 48px); padding: 8px; box-sizing: border-box; }
+  #viewer { display: none; }
+</style>
+</head>
+<body>
+<div class="tabs"><button id="t1">Design</button><button id="t2">Run</button></div>
+<div id="designer"></div>
+<div id="viewer"></div>
+
+<script type="module">
+  import { ReproDesigner, ReproViewer, LocalStorageTemplateStore } from 'https://unpkg.com/@mdgs/repro/dist/index.js';
+
+  // LocalStorage store = zero backend. Swap for `new HttpTemplateStore({ baseUrl: '/api/report-templates' })` to use your API.
+  const store = new LocalStorageTemplateStore({ key: 'my-reports' });
+  const rows = [{ dept: 'HR', name: 'Asha', salary: 3200 }, { dept: 'HR', name: 'Ben', salary: 2800 }, { dept: 'IT', name: 'Chen', salary: 4100 }];
+
+  const designer = new ReproDesigner(document.getElementById('designer'), {
+    store, module: 'demo', data: rows,
+    onPublish: (record) => { currentId = record.id; },
+  });
+
+  let currentId, viewer;
+  document.getElementById('t1').onclick = () => { designerEl(true); };
+  document.getElementById('t2').onclick = () => {
+    if (!currentId) return alert('Publish a report first (Publish… button).');
+    designerEl(false);
+    viewer?.destroy();
+    viewer = new ReproViewer(document.getElementById('viewer'), {
+      store, reportId: currentId,
+      loadData: async (params) => rows,        // call your API here
+      loading: { messages: { data: 'Fetching…' } },
+    });
+  };
+  function designerEl(show) {
+    document.getElementById('designer').style.display = show ? '' : 'none';
+    document.getElementById('viewer').style.display = show ? 'none' : 'block';
+  }
+</script>
+</body>
+</html>

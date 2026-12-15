@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repro - demo</title>
+<style>
+  html,body{height:100%;margin:0;font:13px system-ui,-apple-system,"Segoe UI",sans-serif;background:#e5e7eb}
+  body{display:flex;flex-direction:column}
+  header{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#1e3a8a;color:#fff;flex-wrap:wrap}
+  header b{font-size:15px;margin-right:6px}
+  header .tab{background:transparent;border:1px solid #93c5fd66;color:#fff;border-radius:5px;padding:4px 12px;cursor:pointer}
+  header .tab.on{background:#fff;color:#1e3a8a;font-weight:600}
+  header select,header button.act{padding:3px 6px;border-radius:4px;border:0;font:inherit}
+  header .sp{flex:1}
+  header a{color:#bfdbfe}
+  #admin,#users{flex:1;min-height:0;padding:8px}
+  #users{display:none;flex-direction:column;gap:8px}
+  #viewerHost{flex:1;min-height:0}
+  .bar{display:flex;gap:12px;align-items:center;color:#374151;flex-wrap:wrap}
+  #topbar{position:fixed;left:0;top:0;height:3px;width:0;background:#f59e0b;z-index:999;transition:width .3s ease,opacity .3s ease;opacity:0}
+  #topbar.on{opacity:1;width:85%;transition:width 6s cubic-bezier(.1,.7,.2,1)}
+  .dots{display:flex;gap:6px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:#db2777;animation:bounce .9s infinite ease-in-out}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<header>
+  <b>Repro</b>
+  <button class="tab on" id="tabAdmin">Admin · design &amp; publish</button>
+  <button class="tab" id="tabUsers">Users · run published reports</button>
+  <label id="exWrap">Start from example:
+    <select id="ex"></select>
+  </label>
+  <button class="act" id="seed" title="Save and publish every example into the demo store">Seed &amp; publish all examples</button>
+  <button class="act" id="reset" title="Clear the demo store (browser localStorage)">Reset demo</button>
+  <span class="sp"></span>
+  <a href="https://www.npmjs.com/package/@mdgs/repro" target="_blank" rel="noopener">npm</a>
+</header>
+
+<div id="topbar"></div>
+<div id="admin"></div>
+<pre id="evlog" style="margin:0;padding:6px 10px;font:12px/1.4 ui-monospace,monospace;background:#0f172a;color:#cbd5e1;max-height:84px;overflow:auto">Events: save a draft or publish and they show here.</pre>
+<div id="users">
+  <div class="bar">
+    <label>Report: <select id="pub"></select></label>
+    <label>Loading indicator:
+      <select id="lstyle">
+        <option value="builtin">Built-in spinner</option>
+        <option value="custom">Custom render() - branded dots</option>
+        <option value="own">Own UI - loading:false + onLoadingChange (top bar)</option>
+      </select>
+    </label>
+    <label>Simulated API delay: <input id="delay" type="number" min="0" step="100" value="1200" style="width:70px"> ms</label>
+    <span id="pubInfo"></span>
+  </div>
+  <div id="viewerHost"></div>
+</div>
+
+<script type="module">
+  import { ReproDesigner, ReproViewer, LocalStorageTemplateStore } from '../dist/index.js';
+  import { examples } from '../examples/templates.js';
+
+  // Templates live in a store. Here it's browser localStorage; in production use HttpTemplateStore -> your API.
+  const store = new LocalStorageTemplateStore({ key: 'repro-demo-store' });
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- Admin: designer ----------
+  const ex = $('ex');
+  for (const [k, v] of Object.entries(examples)) ex.append(new Option(v.title, k));
+  const first = examples.invoice;
+  const designer = new ReproDesigner($('admin'), {
+    store, module: 'invoice', template: first.template, data: first.data, fields: first.fields,
+    onPublish: () => refreshPublished(),
+  });
+  window.designer = designer;
+  // the designer fires these for you to react to (store the package in your own API, etc.)
+  const evlog = (name) => (e) => { const { record, package: p } = e.detail; const el = $('evlog'); el.textContent = `${new Date().toLocaleTimeString()}  ${name}  "${record.name}"  v${p.report.version}  tables: ${p.data.requiredInput.join(', ') || '(rows)'}
+` + el.textContent; };
+  $('admin').addEventListener('repro-save-draft', evlog('repro-save-draft'));
+  $('admin').addEventListener('repro-publish', evlog('repro-publish'));
+  $('admin').addEventListener('repro-unpublish', (e) => { const el = $('evlog'); el.textContent = `${new Date().toLocaleTimeString()}  repro-unpublish  "${e.detail.record.name}"\n` + el.textContent; });
+  // New: the host decides (here: confirm only when there are unsaved changes, then start a blank report)
+  $('admin').addEventListener('repro-new', (e) => {
+    e.preventDefault(); // take over from the built-in confirm
+    const { dirty, newReport } = e.detail; const el = $('evlog');
+    el.textContent = `${new Date().toLocaleTimeString()}  repro-new  unsaved changes: ${dirty}\n` + el.textContent;
+    if (!dirty || confirm('You have unsaved changes. Start a new report anyway?')) newReport();
+  });
+  ex.addEventListener('change', () => {
+    const e = examples[ex.value];
+    designer.setData(e.data); designer.setFields(e.fields);
+    designer.newReport(e.template, ex.value);
+  });
+
+  // ---------- Users: viewer ----------
+  let viewer = null;
+  const topbar = $('topbar');
+  // Three ways an app can show loading. Pick whichever fits the product's design language.
+  function loadingOptions(style) {
+    if (style === 'custom') {
+      return { loading: {
+        delay: 0, minDuration: 400,
+        messages: { template: 'Fetching report definition…', data: 'Crunching your numbers…', render: 'Laying out pages…' },
+        // Return a DOM node (or string) - it appears inside the overlay. Style it however your app looks.
+        render: ({ message }) => {
+          const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:10px;font:600 14px system-ui;color:#9d174d';
+          const dots = document.createElement('div'); dots.className = 'dots';
+          for (let i = 0; i < 3; i++) dots.append(document.createElement('i'));
+          const text = document.createElement('span'); text.textContent = message;
+          wrap.append(dots, text); return wrap;
+        } } };
+    }
+    if (style === 'own') {
+      return { loading: false, // no built-in overlay; we draw our own thing from the events
+        onLoadingChange: (on, phase) => { topbar.classList.remove('on'); if (on) { void topbar.offsetWidth; topbar.classList.add('on'); } else { topbar.style.width = '100%'; setTimeout(() => { topbar.style.width = ''; }, 300); } } };
+    }
+    return {};   // built-in: spinner + message after a 120 ms delay
+  }
+  async function refreshPublished(selectId) {
+    const list = await store.list({ status: 'published' });
+    const sel = $('pub'); const keep = selectId || sel.value;
+    sel.replaceChildren(...list.map((r) => new Option(`${r.name} (v${r.version})`, r.id)));
+    if (keep && list.some((r) => r.id === keep)) sel.value = keep;
+    $('pubInfo').textContent = list.length ? '' : 'Nothing published yet - publish a report from the Admin tab, or press “Seed & publish all examples”.';
+    if (!list.length && viewer) { viewer.destroy(); viewer = null; }
+    return list;
+  }
+  async function showViewer() {
+    const list = await refreshPublished();
+    if (!list.length) return;
+    const id = $('pub').value;
+    if (viewer) viewer.destroy();
+    const rec = await store.get(id);
+    // sample data that belongs to this report: match by template name first (a report saved earlier may carry another module tag)
+    const tname = (rec.template && rec.template.name) || rec.name;
+    const match = Object.values(examples).find((e) => e.template.name === tname) || examples[rec.module] || examples.invoice;
+    const data = match.data;
+    viewer = new ReproViewer($('viewerHost'), {
+      store, reportId: id,
+      // In your app this is an API call using the user's parameters.
+      ...loadingOptions($('lstyle').value),
+      loadData: async (params) => {
+        await new Promise((r) => setTimeout(r, Number($('delay').value) || 0));   // pretend the API is slow
+        // an object of tables (master + items) is returned as it is; the report's links join them
+        return Array.isArray(data) ? data.filter((r) => !params.dept || params.dept === 'All' || r.dept === params.dept) : data;
+      },
+    });
+  }
+  $('pub').addEventListener('change', showViewer);
+  $('lstyle').addEventListener('change', showViewer);
+
+  // ---------- tabs ----------
+  function tab(name) {
+    $('tabAdmin').classList.toggle('on', name === 'admin'); $('tabUsers').classList.toggle('on', name === 'users');
+    $('admin').style.display = name === 'admin' ? '' : 'none'; $('users').style.display = name === 'users' ? 'flex' : 'none';
+    $('exWrap').style.display = name === 'admin' ? '' : 'none';
+    if (name === 'users') showViewer();
+  }
+  $('tabAdmin').onclick = () => tab('admin'); $('tabUsers').onclick = () => tab('users');
+
+  $('seed').onclick = async () => {
+    for (const [k, e] of Object.entries(examples)) {
+      const rec = await store.saveDraft(null, { name: e.template.name, module: k, template: e.template });
+      await store.publish(rec.id, { note: 'Seeded example' });
+    }
+    await refreshPublished(); tab('users');
+  };
+  $('reset').onclick = () => { if (confirm('Clear all reports saved in this demo?')) { localStorage.removeItem('repro-demo-store'); location.reload(); } };
+</script>
+</body>
+</html>
