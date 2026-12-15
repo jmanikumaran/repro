@@ -329,8 +329,9 @@ Repro has no framework dependency, so it has no framework version of its own to 
 | React | 17 (hooks, StrictMode safe) | 18.3 |
 | Next.js | 13.4 (App Router, client component) | not run |
 | Vue | 3.2 (`<script setup>`) | 3.5.13 |
-| Angular | 14 (standalone components; `@if` needs 17, use `*ngIf` before) | not run |
-| Svelte | 3 (the recipe uses a `use:` action) | not run |
+| Angular | 14 (standalone components; `@if` needs 17, use `*ngIf` before) | 22.3 |
+| Svelte | 3 (the recipe uses a `use:` action) | 5.61 |
+| SolidJS | 1.7 (`vite-plugin-solid` needs 1.x) | 1.9 (Solid 2 not tried) |
 
 **Browsers:** the code is compiled to ES2020 (Chrome and Edge 80, Firefox 74, Safari 13.1 or newer); the runtime features it uses beyond syntax were not tested on old browsers. **Node:** 18 or newer.
 
