@@ -6,6 +6,7 @@ Small projects that install `@mdgs/repro` from npm and show the designer and vie
 | --- | --- | --- | --- |
 | Plain JavaScript | any modern browser | [Open](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vanilla?file=main.js) | `cd vanilla && npm install && npm run dev` |
 | React | 18.3 | [Open](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/react?file=src/App.jsx) | `cd react && npm install && npm run dev` |
+| Next.js | 16.5 | [Open](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/nextjs?file=app/Report.jsx) | `cd nextjs && npm install && npm run dev` |
 | Vue 3 | 3.5 | [Open](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/vue?file=src/App.vue) | `cd vue && npm install && npm run dev` |
 | Angular | 22 (needs TypeScript 6.0) | [Open](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/angular?file=src/app/app.component.ts) | `cd angular && npm install && npm run dev` |
 | Svelte | 5.61 | [Open](https://stackblitz.com/github/jmanikumaran/repro/tree/main/examples/online/svelte?file=src/App.svelte) | `cd svelte && npm install && npm run dev` |
