@@ -316,6 +316,21 @@ The wrappers below are small and share the same shape: **create in the mount hoo
 `setData()`**. All except plain HTML and the Express server were built and type-checked against the packed package; see the verification note at the end of this section.
 The files live in [`examples/integrations/`](examples/integrations).
 
+### Supported versions
+
+Repro has no framework dependency, so it has no framework version of its own to satisfy. The table gives the **minimum** each recipe needs (taken from the framework features the recipe code uses) and the version the online example was **tested** with. Versions below the minimum were not tried.
+
+| Framework | Minimum for the recipe | Tested with |
+| --- | --- | --- |
+| Plain JavaScript / script tag | any browser with ES modules | current Chrome |
+| React | 17 (hooks, StrictMode safe) | 18.3 |
+| Next.js | 13.4 (App Router, client component) | not run |
+| Vue | 3.2 (`<script setup>`) | 3.5.13 |
+| Angular | 14 (standalone components; `@if` needs 17, use `*ngIf` before) | not run |
+| Svelte | 3 (the recipe uses a `use:` action) | not run |
+
+**Browsers:** the code is compiled to ES2020 (Chrome and Edge 80, Firefox 74, Safari 13.1 or newer); the runtime features it uses beyond syntax were not tested on old browsers. **Node:** 18 or newer.
+
 ### Plain HTML
 
 <details open><summary><code>examples/integrations/vanilla/index.html</code></summary>
